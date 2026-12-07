@@ -3,7 +3,7 @@
 ## This personal site
 
 This repository is Ziqian Ding's personal site, not the upstream demonstration
-site. Keep `url: https://zding1016.github.io` and `baseurl: ""`. Build with
+site. Keep `url: https://ziqian-ding.github.io` and `baseurl: ""`. Build with
 `JEKYLL_ENV=production bundle exec jekyll build` and preview at
 `http://localhost:4000/`; do not pass the upstream `/al-folio` baseurl below.
 About, Research, and Misc (`/misc/`) are enabled. Keep the optional template content excluded

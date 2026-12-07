@@ -1,28 +1,30 @@
 # Ziqian Ding’s personal website
 
-Academic website at [zding1016.github.io](https://zding1016.github.io), built with [al-folio v1 starter](https://github.com/alshedivat/al-folio).
+Academic website at [ziqian-ding.github.io](https://ziqian-ding.github.io), built with [al-folio v1 starter](https://github.com/alshedivat/al-folio).
 
 The navigation contains **About**, **Research**, and **Misc** (`/misc/`).
 
 ## Edit the site
 
-| Content                                               | Source                           |
-| ----------------------------------------------------- | -------------------------------- |
-| Name, domain, feature switches, and unpublished files | `_config.yml`                    |
-| About page                                            | `_pages/about.md`                |
-| Research page                                         | `_pages/research.md`             |
-| Misc introduction and ordered ceramics gallery        | `_pages/misc.md`                 |
-| Published papers                                      | `_bibliography/publications.bib` |
-| Paper PDF                                             | `dynamic-policy-evaluation.pdf`  |
-| Social profile examples, currently commented out      | `_data/socials.yml`              |
+| Content                                               | Source                                                                  |
+| ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| Name, domain, feature switches, and unpublished files | `_config.yml`                                                           |
+| About page                                            | `_pages/about.md`                                                       |
+| Research page                                         | `_pages/research.md`                                                    |
+| Misc introduction and ordered ceramics gallery        | `_pages/misc.md`                                                        |
+| Published papers                                      | `_bibliography/publications.bib`                                        |
+| Working papers                                        | `_bibliography/working_papers.bib`                                      |
+| Paper abstract pages                                  | `_pages/agentic-shopping.html`, `_pages/dynamic-policy-evaluation.html` |
+| Paper PDFs                                            | `LLM_agent_competition.pdf`, `dynamic-policy-evaluation.pdf`            |
+| Social profile examples, currently commented out      | `_data/socials.yml`                                                     |
 
 For a published paper, add a BibTeX entry to `publications.bib`; for a working paper, use `working_papers.bib`. Research displays these in separate sections without large year headings (`scholar.group_by: none`). Use `ssrn` for an **SSRN** button and `publisher_url` for a **Publisher** button linking to the journal's article page. Keep the standard BibTeX `publisher` field for the publisher's name. These custom button mappings live in `_plugins/research_bibliography.rb` under `PAPER_LINKS`.
 
 The native **Abs** control expands its `abstract`; **PDF** opens `pdf`; **HTML** opens `html`; **DOI** opens `doi`; and **Website** opens `website`. Use full URLs for root-level HTML and PDF files: al-folio otherwise interprets those fields relative to its example asset directories.
 
-The paper’s title, author order, year, and abstract also appear on its detail page; keep the two sources consistent when updating it. Keep its `citation_*` meta tags in the HTML head.
+The standalone abstract pages at `/agentic-shopping.html` and `/dynamic-policy-evaluation.html` automatically read their title, full author list, year, abstract, PDF, and SSRN links from the working-paper bibliography using `research_key`. They include Google Scholar's `citation_*` meta tags and appear in the generated sitemap. They deliberately have no incoming links or buttons on existing pages; Research's **Abs** control continues to expand the abstract inline.
 
-Jekyll generates `sitemap.xml` and `robots.txt` during the build. This is a root-domain GitHub Pages site, so `_config.yml` must keep `url: https://zding1016.github.io` and `baseurl: ""`. Upstream documentation’s `/al-folio` path applies to the template demonstration site.
+Jekyll generates `sitemap.xml` and `robots.txt` during the build. This is a root-domain GitHub Pages site, so `_config.yml` must keep `url: https://ziqian-ding.github.io` and `baseurl: ""`. Upstream documentation’s `/al-folio` path applies to the template demonstration site.
 
 ### Ceramics gallery
 
@@ -74,6 +76,8 @@ For complete template guidance, see [customization](docs/CUSTOMIZE.md), [install
 
 ## GitHub Pages deployment
 
+The user-site repository must be named `ziqian-ding/ziqian-ding.github.io`. After changing the GitHub username, rename the existing repository in **Settings → General → Repository name** rather than creating a new repository. Update an existing local checkout with `git remote set-url origin git@github.com:ziqian-ding/ziqian-ding.github.io.git`; its local folder name can stay as it is.
+
 The active workflow builds pull requests without publishing. Every push to `main` builds and publishes `_site/` to `gh-pages`, including changes that only replace a PDF. Manual runs publish only when run from `main`.
 
 Before the first deployment:
@@ -88,4 +92,4 @@ The workflow creates `.nojekyll` in its output so GitHub serves the already-buil
 ### Troubleshooting deployment
 
 - **Ruby version unavailable:** keep the workflow on `ubuntu-24.04` with `ruby-version: "3.3"`. Newer runner images may not provide old patch releases such as 3.3.5. See [setup-ruby's supported platforms](https://github.com/ruby/setup-ruby#supported-platforms).
-- **`actions/jekyll-build-pages` cannot find `al_folio_core`:** Pages is trying to build the source branch with GitHub's restricted Jekyll environment. First let **Build and deploy site** finish successfully and create `gh-pages`; then select **Deploy from a branch → gh-pages → /(root)** in [repository Pages settings](https://github.com/zding1016/zding1016.github.io/settings/pages). Do not select `main` or add `.nojekyll` to the source branch. See [GitHub's publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#troubleshooting-publishing-from-a-branch).
+- **`actions/jekyll-build-pages` cannot find `al_folio_core`:** Pages is trying to build the source branch with GitHub's restricted Jekyll environment. First let **Build and deploy site** finish successfully and create `gh-pages`; then select **Deploy from a branch → gh-pages → /(root)** in [repository Pages settings](https://github.com/ziqian-ding/ziqian-ding.github.io/settings/pages). Do not select `main` or add `.nojekyll` to the source branch. See [GitHub's publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#troubleshooting-publishing-from-a-branch).
