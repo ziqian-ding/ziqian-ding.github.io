@@ -2,7 +2,7 @@
 
 Academic website at [ziqian-ding.github.io](https://ziqian-ding.github.io), built with [al-folio v1 starter](https://github.com/alshedivat/al-folio).
 
-The navigation contains **About**, **Research**, and **Misc** (`/misc/`).
+The navigation contains **About**, **Research**, and **Ceramics** (`/misc/`).
 
 ## Edit the site
 
@@ -11,7 +11,7 @@ The navigation contains **About**, **Research**, and **Misc** (`/misc/`).
 | Name, domain, feature switches, and unpublished files | `_config.yml`                                                           |
 | About page                                            | `_pages/about.md`                                                       |
 | Research page                                         | `_pages/research.md`                                                    |
-| Misc introduction and ordered ceramics gallery        | `_pages/misc.md`                                                        |
+| Ceramics introduction and ordered gallery             | `_pages/misc.md`                                                        |
 | Published papers                                      | `_bibliography/publications.bib`                                        |
 | Working papers                                        | `_bibliography/working_papers.bib`                                      |
 | Paper abstract pages                                  | `_pages/agentic-shopping.html`, `_pages/dynamic-policy-evaluation.html` |

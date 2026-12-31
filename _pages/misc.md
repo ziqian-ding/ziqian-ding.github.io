@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Misc
+title: Ceramics
 permalink: /misc/
 description: "One of my side quests is becoming a ceramicist. Here are a few things I’ve made."
 nav: true
